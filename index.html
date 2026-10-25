@@ -375,6 +375,22 @@ html.hw-on .hw-bats{display:block;position:absolute;inset:0;pointer-events:none;
   <a href="https://www.ubereats.com/ch/store/al-city" target="_blank">🛵 &nbsp;Ordina a domicilio su UberEats — consegna direttamente a casa tua</a>
 </div>
 
+<!-- ===== BANNER MENU AUTUNNO/INVERNO ===== -->
+<style>
+.nm-bar{position:relative;background:linear-gradient(120deg,#0d1b2a 0%,#16283d 55%,#0d1b2a 100%);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center;border-bottom:1px solid rgba(212,168,67,.35)}
+.nm-bar p{margin:0;font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:300;line-height:1.55;max-width:640px;color:rgba(255,255,255,.85)}
+.nm-bar p strong{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:#fff}
+.nm-bar p em{color:#d4a843;font-style:italic;font-weight:500}
+.nm-bar a{display:inline-block;background:#d4a843;color:#0d1b2a;text-decoration:none;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:9px 16px;white-space:nowrap;transition:filter .2s}
+.nm-bar a:hover{filter:brightness(1.1)}
+@media(max-width:520px){.nm-bar{padding:14px 16px;gap:10px}.nm-bar p{font-size:.8rem}.nm-bar p strong{font-size:.92rem}}
+</style>
+<div class="nm-bar">
+  <p><strong>🍂 È arrivato il menù d'autunno e inverno!</strong><br>Le nostre specialità di sempre, i vostri preferiti, e finalmente… <em>la Fondue Chinoise a volontà!</em></p>
+  <a href="#menu" onclick="setTimeout(function(){var t=document.querySelector('.tab[onclick*=spec]');if(t)t.click()},400)">Scopri il menù &rarr;</a>
+</div>
+<!-- ===== FINE BANNER MENU ===== -->
+
 
 <!-- ===== BARRA CTA PRENOTAZIONE (porta al form piu' in basso) ===== -->
 <style>
@@ -570,12 +586,12 @@ html.hw-on .hw-bats{display:block;position:absolute;inset:0;pointer-events:none;
     <div class="panel active" id="tab-spec">
       <div class="msec"><div class="mlabel">Le nostre specialità</div>
       <div class="mgrid">
+        <div class="mi"><div><div class="mi-name">Fondue Chinoise a Volontà</div><div class="mi-desc">Min. 2 persone · Tris di carne (manzo, cavallo e tacchino) con salse fatte in casa, patatine fritte e riso (solo manzo: 45.50)</div><div class="mi-badge">🔥 Finalmente è qui</div> <div class="mi-badge">⭐ Preferito dei clienti</div> <div class="mi-badge">👥 Per 2+</div></div><div class="mi-price">41.50</div></div>
         <div class="mi"><div><div class="mi-name">Pollo al Cestello City</div><div class="mi-desc">½ Pollo al forno con salsa City, servito su cestello di pane appena sfornato e patatine fritte</div><div class="mi-badge">⭐ Signature</div></div><div style="display:flex;align-items:center;gap:8px;flex-shrink:0;"><div class="mi-price">24.50</div><img loading="lazy" decoding="async" class="mi-photo" src="img/6cc8fa8152.jpg" alt="Pollo al Cestello City"/></div></div>
         <div class="mi"><div><div class="mi-name">City Smash</div><div class="mi-desc">Doppio patty di manzo, American cheese, insalata, pomodoro, cipolla caramellata, salsa City</div><div class="mi-badge">🏆 Best seller</div></div><div style="display:flex;align-items:center;gap:8px;flex-shrink:0;"><div class="mi-price">30.50</div><img loading="lazy" decoding="async" class="mi-photo" src="img/f4b44ebe92.jpg" alt="City Smash"/></div></div>
         <div class="mi"><div><div class="mi-name">Maxi Hamburger</div><div class="mi-desc">200g di freschissima carne svizzera (manzo) su pane appena sfornato, cipolle caramellate, pomodoro, insalata, formaggio, cetriolini, uovo e salsa rosa, patatine fritte</div></div><div style="display:flex;align-items:center;gap:8px;flex-shrink:0;"><div class="mi-price">29.00</div><img loading="lazy" decoding="async" class="mi-photo" src="img/7115a820ae.jpg" alt="Maxi Hamburger"/></div></div>
         <div class="mi"><div><div class="mi-name">Maxi Hamburger USA</div><div class="mi-desc">200g di freschissima carne svizzera (manzo) su pane appena sfornato, cheddar, speck, insalata, pomodori, salsa rosa e patatine fritte</div></div><div class="mi-price">29.00</div></div>
         <div class="mi"><div><div class="mi-name">Tartare di Manzo</div><div class="mi-desc">200g servita con panfocaccia (tartare piccola 100g: 26.00)</div><div class="mi-badge">🥩 Gourmet</div></div><div style="display:flex;align-items:center;gap:8px;flex-shrink:0;"><div class="mi-price">31.00</div><img loading="lazy" decoding="async" class="mi-photo" src="img/a752800c36.jpg" alt="Tartare di Manzo"/></div></div>
-        <div class="mi"><div><div class="mi-name">Fondue Chinoise a Volontà</div><div class="mi-desc">Min. 2 persone · Tris di carne (manzo, cavallo e tacchino) con salse fatte in casa, patatine fritte e riso (solo manzo: 45.50)</div><div class="mi-badge">👥 Per 2+</div></div><div class="mi-price">41.50</div></div>
         <div class="mi"><div><div class="mi-name">Orecchia d'Elefante</div><div class="mi-desc">Contorno a scelta tra patatine fritte o riso</div></div><div class="mi-price">27.50</div></div>
         <div class="mi"><div><div class="mi-name">Orecchia d'Elefante Veggie</div><div class="mi-desc">Melanzana marinata alla birra e spezie con panatura croccante al mais, patate country e senape al miele</div><div class="mi-badge vg">🌿 Veg</div></div><div class="mi-price">24.50</div></div>
         <div class="mi"><div><div class="mi-name">Cordon Bleu Gigante</div><div class="mi-desc">Contorno a scelta tra patatine fritte, riso o verdure miste alla griglia (normale: 29.00)</div></div><div class="mi-price">35.00</div></div>
@@ -868,8 +884,8 @@ html.hw-on .hw-bats{display:block;position:absolute;inset:0;pointer-events:none;
     <div class="aut-grid rv">
       <div class="aut-card">
         <div class="aut-icon">🍲</div>
-        <div class="aut-title">Fondue Chinoise in arrivo</div>
-        <div class="aut-text">La stagione della <strong>chinoise</strong> sta per cominciare. Nel frattempo piatti caldi, pizze appena sfornate e il pollo al cestello.</div>
+        <div class="aut-title">La Fondue Chinoise è arrivata</div>
+        <div class="aut-text">Finalmente è tornata: <strong>chinoise a volontà</strong> con manzo, cavallo e tacchino, salse fatte in casa, patatine e riso. Minimo 2 persone.</div>
       </div>
       <div class="aut-card">
         <div class="aut-icon">🎱</div>
