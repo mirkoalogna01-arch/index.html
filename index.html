@@ -352,12 +352,19 @@ html.hw-on .hw-bats{display:block;position:absolute;inset:0;pointer-events:none;
 </style>
 <!-- ===== FINE TEMA HALLOWEEN ===== -->
 
+<style id="tema-natale">/* ===== TEMA NATALE (rimuovere dopo le feste: rimettere img/da13de03ac.png) ===== */
+img.xmas-logo{border-radius:0!important;object-fit:contain!important;background:none!important;box-shadow:none!important}
+.n-logo img.xmas-logo{width:46px;height:46px}
+.logo-ring-wrap img.xmas-logo{filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+.logo-ring-wrap .ring{display:none}
+.cta-logo.xmas-logo{width:96px;height:96px}
+</style>
 </head>
 <body>
 
 <nav>
   <a href="#" class="n-logo">
-    <img loading="lazy" decoding="async" src="img/da13de03ac.png" alt="Al City"/>
+    <img loading="eager" decoding="async" class="xmas-logo" src="img/logo-natale-small.webp" alt="Al City"/>
     <span class="n-logo-text">al City</span>
   </a>
   <div class="n-links">
@@ -481,7 +488,7 @@ html.hw-on .hw-bats{display:block;position:absolute;inset:0;pointer-events:none;
     <div class="hero-r">
       <div class="logo-ring-wrap">
         <div class="ring"></div>
-        <img loading="lazy" decoding="async" src="img/da13de03ac.png" alt="Al City"/>
+        <img loading="lazy" decoding="async" class="xmas-logo" src="img/logo-natale.webp" alt="Al City"/>
       </div>
       <div class="hero-stats">
         <div class="hs"><div class="hs-n">50+</div><div class="hs-l">Pizze</div></div>
@@ -1161,7 +1168,7 @@ html.hw-on .hw-bats{display:block;position:absolute;inset:0;pointer-events:none;
 <section id="prenota" class="veil-section">
   <div class="photo-veil"></div>
   <div class="cta-wrap">
-    <img loading="lazy" decoding="async" class="cta-logo rv" src="img/da13de03ac.png" alt="Al City"/>
+    <img loading="lazy" decoding="async" class="xmas-logo cta-logo rv" src="img/logo-natale.webp" alt="Al City"/>
     <h2 class="cta-title rv">Ti aspettiamo <em>stasera.</em></h2>
     <p class="cta-sub">Chiama i tuoi amici e <strong>prenota il tuo tavolo.</strong></p>
     <div class="cta-num">+41 (0)91 940 25 37</div>
