@@ -359,6 +359,36 @@ img.xmas-logo{border-radius:0!important;object-fit:contain!important;background:
 .logo-ring-wrap .ring{display:none}
 .cta-logo.xmas-logo{width:96px;height:96px}
 </style>
+<!-- ===== TEMA NATALE — si spegne da solo dal 7 gennaio. Per toglierlo: cancella da qui a FINE TEMA NATALE ===== -->
+<script>(function(){if(new Date()<new Date('2027-01-07T00:00:00+01:00'))document.documentElement.classList.add('xm-on')})();</script>
+<style>
+html.xm-on .nm-bar{border-top:3px solid transparent;border-image:linear-gradient(90deg,#b3202a,#d4a843,#b3202a) 1}
+html.xm-on nav::after{content:'';position:absolute;left:0;right:0;bottom:-7px;height:10px;pointer-events:none;
+ background:radial-gradient(circle,#ffd36b 0 2.2px,rgba(255,211,107,.35) 3px,transparent 5px) 0 0/44px 10px,
+            radial-gradient(circle,#ff5a5a 0 2.2px,rgba(255,90,90,.35) 3px,transparent 5px) 22px 0/44px 10px;
+ animation:xmTw 2.4s ease-in-out infinite alternate}
+@keyframes xmTw{from{opacity:.55}to{opacity:1}}
+html.xm-on #autunno{background:radial-gradient(ellipse at 50% 0%,rgba(179,32,42,.22) 0%,transparent 60%),linear-gradient(165deg,#0a1220 0%,#122032 55%,#0d1b2a 100%)}
+html.xm-on .aut-card{border-top:2px solid rgba(179,32,42,.55)}
+#xmSnow{position:absolute;inset:0;pointer-events:none;z-index:1}
+@media (prefers-reduced-motion:reduce){#xmSnow{display:none}html.xm-on nav::after{animation:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ if(!document.documentElement.classList.contains('xm-on'))return;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var h=document.getElementById('hero');if(!h)return;
+ var c=document.createElement('canvas');c.id='xmSnow';h.appendChild(c);
+ var x=c.getContext('2d'),W,H,F=[],n=window.innerWidth<700?45:90;
+ function rs(){W=c.width=h.offsetWidth;H=c.height=h.offsetHeight}rs();addEventListener('resize',rs);
+ for(var i=0;i<n;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,s:Math.random()*.6+.25,d:Math.random()*6.28});
+ var vis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(h);
+ (function f(){if(vis){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.75)';
+  for(var i=0;i<F.length;i++){var p=F[i];p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.35;if(p.y>H){p.y=-5;p.x=Math.random()*W}
+  x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}}requestAnimationFrame(f)})();
+});
+</script>
+<!-- ===== FINE TEMA NATALE ===== -->
 </head>
 <body>
 
@@ -371,7 +401,7 @@ img.xmas-logo{border-radius:0!important;object-fit:contain!important;background:
     <a href="#menu" class="n-link">Menù</a>
     <a href="#biliardo" class="n-link">Biliardo</a>
     <a href="#sport" class="n-link">Sport</a>
-    <a href="#autunno" class="n-link">Autunno</a>
+    <a href="#autunno" class="n-link">Natale</a>
     <a href="#info" class="n-link">Info</a>
     <a href="#igp" class="n-link">Prenota</a>
   </div>
@@ -393,8 +423,8 @@ img.xmas-logo{border-radius:0!important;object-fit:contain!important;background:
 @media(max-width:520px){.nm-bar{padding:14px 16px;gap:10px}.nm-bar p{font-size:.8rem}.nm-bar p strong{font-size:.92rem}}
 </style>
 <div class="nm-bar">
-  <p><strong>🍂 È arrivato il menù d'autunno e inverno!</strong><br>Le nostre specialità di sempre, i vostri preferiti, e finalmente… <em>la Fondue Chinoise a volontà!</em></p>
-  <a href="#menu" onclick="setTimeout(function(){var t=document.querySelector('.tab[onclick*=spec]');if(t)t.click()},400)">Scopri il menù &rarr;</a>
+  <p><strong>🎄 Cene di Natale al City!</strong><br>Cena aziendale, con la squadra o con la classe? Tavolata, pizza e biliardo: <em>prenota la tua cena delle feste.</em></p>
+  <a href="#igp">Prenota la cena &rarr;</a>
 </div>
 <!-- ===== FINE BANNER MENU ===== -->
 
@@ -479,8 +509,7 @@ img.xmas-logo{border-radius:0!important;object-fit:contain!important;background:
         <a href="#menu" class="pill" style="text-decoration:none;cursor:pointer;">🍔 Hamburger</a>
         <a href="#biliardo" class="pill" style="text-decoration:none;cursor:pointer;">🎱 Biliardo</a>
         <a href="#sport" class="pill" style="text-decoration:none;cursor:pointer;">📺 Live Sport</a>
-        <a href="#hw" class="pill pill-hw" style="text-decoration:none;cursor:pointer;">🎃 Derby 31.10</a>
-        <a href="#autunno" class="pill pill-season" style="text-decoration:none;cursor:pointer;">🍂 Autunno</a>
+        <a href="#autunno" class="pill pill-season" style="text-decoration:none;cursor:pointer;">🎄 Natale</a>
         <a href="https://www.ubereats.com" target="_blank" class="pill" style="text-decoration:none;cursor:pointer;">🛵 UberEats</a>
       </div>
       <a href="tel:+41919402537" class="h-btn">📞 Prenota un tavolo</a>
@@ -885,9 +914,9 @@ img.xmas-logo{border-radius:0!important;object-fit:contain!important;background:
 
 <section id="autunno">
   <div class="aut-inner">
-    <div class="sec-eye rv" style="color:#d4a843">Stagione nuova</div>
-    <h2 class="sec-title rv" style="color:#ffffff">Siete pronti per <em style="color:#d4a843">l'autunno?</em></h2>
-    <p class="rv" style="text-align:center;font-size:.86rem;font-weight:300;color:rgba(255,255,255,.6);max-width:520px;margin:0 auto;line-height:1.8;">Le giornate si accorciano, le serate si allungano. Da noi si sta al caldo, si mangia bene e non si va mai di fretta.</p>
+    <div class="sec-eye rv" style="color:#d4a843">Le feste al City</div>
+    <h2 class="sec-title rv" style="color:#ffffff">Siete pronti per <em style="color:#d4a843">il Natale?</em></h2>
+    <p class="rv" style="text-align:center;font-size:.86rem;font-weight:300;color:rgba(255,255,255,.6);max-width:520px;margin:0 auto;line-height:1.8;">Dicembre è il mese delle tavolate. Che sia la cena con i colleghi, con la squadra o con i compagni di classe, da noi c'è posto per tutti: pizza, piatti caldi, biliardo e le partite sugli schermi.</p>
     <div class="aut-grid rv">
       <div class="aut-card">
         <div class="aut-icon">🍲</div>
@@ -895,9 +924,9 @@ img.xmas-logo{border-radius:0!important;object-fit:contain!important;background:
         <div class="aut-text">Finalmente è tornata: <strong>chinoise a volontà</strong> con manzo, cavallo e tacchino, salse fatte in casa, patatine e riso. Minimo 2 persone.</div>
       </div>
       <div class="aut-card">
-        <div class="aut-icon">🎱</div>
-        <div class="aut-title">Serate al biliardo</div>
-        <div class="aut-text">Quattro tavoli sempre pronti — <strong>normale, professionale, snooker e carambola</strong>. Nessuna prenotazione: si paga alla cassa e si gioca.</div>
+        <div class="aut-icon">🎄</div>
+        <div class="aut-title">Cene di Natale in compagnia</div>
+        <div class="aut-text"><strong>Cene aziendali, squadre sportive, classi</strong>: prenota la tua tavolata. E dopo cena, una partita a biliardo tutti insieme.</div>
       </div>
       <div class="aut-card">
         <div class="aut-icon">🏒</div>
@@ -906,8 +935,8 @@ img.xmas-logo{border-radius:0!important;object-fit:contain!important;background:
       </div>
     </div>
     <div class="aut-cta rv">
-      <a href="tel:+41919402537">📞 Prenota il tuo tavolo</a>
-      <p class="aut-note">Per i gruppi meglio chiamare con qualche giorno di anticipo</p>
+      <a href="#igp">🎄 Prenota la cena delle feste</a>
+      <p class="aut-note">Per i gruppi numerosi meglio prenotare con qualche giorno di anticipo</p>
     </div>
   </div>
 </section>
