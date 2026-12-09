@@ -1082,7 +1082,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="igp-top">
       <span class="igp-eye" id="igpEye">Prenota il tuo tavolo</span>
       <h2>Tieniti <em>il tavolo.</em></h2>
-      <p class="igp-sub">Trenta secondi, ti confermiamo noi su WhatsApp.</p>
+      <p class="igp-sub">Trenta secondi, poi ti confermiamo noi.</p>
       <div class="igp-promo" id="igpPromo"></div>
     </div>
 
@@ -1153,8 +1153,6 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="igp-tick">✓</div>
       <h3>Prenotazione inviata</h3>
       <p>Ti scriviamo per la conferma.<br/>A presto! 🎱</p>
-      <a class="igp-wa" id="igpWa" target="_blank" rel="noopener">💬 Conferma su WhatsApp</a>
-      <p class="igp-wa-hint">Messaggio già pronto, devi solo premere invio.</p>
     </div>
   </div>
 
@@ -1190,19 +1188,6 @@ document.addEventListener('DOMContentLoaded',function(){
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
       body:new URLSearchParams(new FormData(form)).toString()})
       .then(function(r){ if(!r.ok) throw new Error(r.status);
-        var g=function(id){var el=document.getElementById(id);return el?el.value:''};
-        var dd=g('igpData').split('-');
-        var quando=(dd.length===3?dd[2]+'/'+dd[1]:g('igpData'))+' alle '+g('igpOra');
-        var txt='Ciao Al City! Ho appena prenotato dal sito.\n'+
-                'Nome: '+g('igpNome')+'\n'+
-                'Quando: '+quando+'\n'+
-                'Persone: '+g('igpPers')+'\n'+
-                'Per: '+g('igpMot');
-        var pr=document.getElementById('igpPromoField').value;
-        if(pr){txt+='\nPromo: '+pr;}
-        var nt=g('igpNote');
-        if(nt){txt+='\nNote: '+nt;}
-        document.getElementById('igpWa').href='https://wa.me/41919402537?text='+encodeURIComponent(txt);
         document.getElementById('igpWrap').style.display='none';
         document.getElementById('igpDone').style.display='block';
       })
