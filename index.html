@@ -452,8 +452,8 @@ document.addEventListener('DOMContentLoaded',function(){
 @media(max-width:520px){.igp-cta{font-size:.71rem;gap:9px;padding:11px 14px}}
 </style>
 <a href="#igp" class="igp-cta">
-  <span><strong>PRENOTA ORA</strong><span id="igpCtaPromo"> &mdash; il tuo tavolo confermato in 30 secondi</span></span>
-  <span class="igp-cta-go">Prenota &darr;</span>
+  <span><strong>PRENOTA ORA</strong><span> &mdash; chiamaci o scrivici una mail</span></span>
+  <span class="igp-cta-go">Contatti &darr;</span>
 </a>
 <!-- ===== FINE BARRA CTA ===== -->
 
@@ -963,7 +963,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="faq-list rv">
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">Si prenota il tavolo?<span class="faq-icon">+</span></button>
-        <div class="faq-a"><p>Sì, puoi prenotare chiamando al <strong>+41 (0)91 940 25 37</strong> oppure scrivendo su <strong>Instagram @alcity.ch</strong>. Per i gruppi numerosi ti consigliamo di prenotare con anticipo.</p></div>
+        <div class="faq-a"><p>Sì, puoi prenotare chiamando al <strong>+41 (0)91 940 25 37</strong> oppure scrivendo a <strong>info@alcity.ch</strong>. Per i gruppi numerosi ti consigliamo di prenotare con anticipo.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">C'è il parcheggio?<span class="faq-icon">+</span></button>
@@ -1032,7 +1032,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </section>
 
 <!-- ============================================================
-     AL CITY — PRENOTAZIONE ONLINE (Netlify Forms)
+     AL CITY — PRENOTAZIONE (dic 2026: form tolto, solo telefono/email — backup in ../alcity-backup)
      ============================================================ -->
 <section id="igp">
 <style>
@@ -1067,126 +1067,26 @@ document.addEventListener('DOMContentLoaded',function(){
 #igp .igp-tick{width:56px;height:56px;border-radius:50%;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.5);color:#25D366;font-size:1.5rem;line-height:54px;margin:0 auto 14px}
 #igp .igp-done h3{font-family:'Playfair Display',serif;font-style:italic;font-size:1.35rem;color:#d4a843;margin-bottom:8px;font-weight:400}
 #igp .igp-done p{font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:300;color:rgba(255,255,255,.6);line-height:1.7}
+#igp .igp-contacts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+#igp .igp-c{flex:1 1 220px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(212,168,67,.35);padding:16px 18px;text-decoration:none;color:#fff;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;transition:border-color .2s,background .2s}
+#igp .igp-c:hover{border-color:#d4a843;background:rgba(212,168,67,.08)}
+#igp .igp-c>span:first-child{font-size:1.4rem}
+#igp .igp-c small{display:block;font-size:.55rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#d4a843;margin-bottom:3px}
 @media(max-width:520px){#igp{padding:48px 16px 46px}#igp .igp-f{flex:1 1 100%}#igp .igp-f.igp-half{flex:1 1 calc(50% - 5px)}}
 </style>
 
   <div class="igp-in">
     <div class="igp-top">
-      <span class="igp-eye" id="igpEye">Prenota il tuo tavolo</span>
+      <span class="igp-eye">Prenota il tuo tavolo</span>
       <h2>Tieniti <em>il tavolo.</em></h2>
-      <p class="igp-sub">Trenta secondi, poi ti confermiamo noi.</p>
-      <div class="igp-promo" id="igpPromo"></div>
+      <p class="igp-sub">Per prenotare chiamaci o scrivici una mail.</p>
     </div>
-
-    <div id="igpWrap">
-      <form id="igpForm" name="prenotazioni" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="prenotazioni"/>
-        <input type="hidden" name="sorgente" id="igpSorgente" value="sito"/>
-        <input type="hidden" name="promo" id="igpPromoField" value=""/>
-        <input type="hidden" name="campagna" id="igpCamp" value=""/>
-        <p class="igp-hide"><label>Non compilare <input name="bot-field"/></label></p>
-
-        <div class="igp-row">
-          <div class="igp-f">
-            <label for="igpNome">Nome *</label>
-            <input id="igpNome" name="nome" type="text" required autocomplete="name" placeholder="Come ti chiami"/>
-          </div>
-          <div class="igp-f">
-            <label for="igpTel">Telefono *</label>
-            <input id="igpTel" name="telefono" type="tel" required autocomplete="tel" placeholder="Per la conferma"/>
-          </div>
-        </div>
-
-        <div class="igp-row">
-          <div class="igp-f igp-half">
-            <label for="igpData">Giorno *</label>
-            <input id="igpData" name="data" type="date" required/>
-          </div>
-          <div class="igp-f igp-half">
-            <label for="igpOra">Ora *</label>
-            <input id="igpOra" name="ora" type="time" required value="19:30"/>
-          </div>
-          <div class="igp-f igp-half">
-            <label for="igpPers">Persone *</label>
-            <select id="igpPers" name="persone" required>
-              <option>1</option><option selected>2</option><option>3</option><option>4</option>
-              <option>5</option><option>6</option><option>7</option><option>8</option>
-              <option>9</option><option>10</option><option>più di 10</option>
-            </select>
-          </div>
-          <div class="igp-f igp-half">
-            <label for="igpMot">Per cosa</label>
-            <select id="igpMot" name="motivo">
-              <option>Cena</option><option>Biliardo</option><option>Cena + biliardo</option>
-              <option>Partita</option><option>Aperitivo</option><option>Altro</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="igp-row">
-          <div class="igp-f">
-            <label for="igpNote">Note</label>
-            <input id="igpNote" name="note" type="text" placeholder="Tavolo fuori, seggiolone, allergie..."/>
-          </div>
-        </div>
-
-        <div class="igp-check">
-          <input id="igpOk" name="consenso" type="checkbox" value="si" required/>
-          <span><label for="igpOk" style="display:inline;font-size:.72rem;font-weight:300;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.5);margin:0">Acconsento a essere contattato per la conferma.</label></span>
-        </div>
-
-        <button type="submit" id="igpBtn">Invia la prenotazione</button>
-        <p class="igp-err" id="igpErr">Qualcosa non è andato. Riprova o chiamaci.</p>
-        <p class="igp-note">Preferisci il telefono? <a href="tel:+41919402537">+41 (0)91 940 25 37</a></p>
-      </form>
+    <div class="igp-contacts">
+      <a class="igp-c" href="tel:+41919402537"><span>📞</span><span><small>Telefono</small>+41 (0)91 940 25 37</span></a>
+      <a class="igp-c" href="mailto:info@alcity.ch?subject=Prenotazione%20tavolo"><span>✉️</span><span><small>Email</small>info@alcity.ch</span></a>
     </div>
-
-    <div class="igp-done" id="igpDone">
-      <div class="igp-tick">✓</div>
-      <h3>Prenotazione inviata</h3>
-      <p>Ti scriviamo per la conferma.<br/>A presto! 🎱</p>
-    </div>
+    <p class="igp-note">Per i gruppi numerosi e le cene delle feste meglio prenotare con qualche giorno di anticipo.</p>
   </div>
-
-<script>
-(function(){
-  var q=new URLSearchParams(location.search);
-  var src=(q.get('src')||q.get('utm_source')||'sito').toLowerCase();
-  document.getElementById('igpSorgente').value=src;
-  document.getElementById('igpCamp').value=q.get('c')||q.get('utm_campaign')||'';
-
-  if(src==='ig'||src==='instagram'){
-    document.getElementById('igpEye').textContent='📸 Arrivi da Instagram';
-  }
-
-  var promo=q.get('promo');
-  if(promo){
-    document.getElementById('igpPromoField').value=promo;
-    var box=document.getElementById('igpPromo');
-    box.innerHTML='<strong>Promo attiva: '+promo.replace(/[<>]/g,'')+'</strong><br/>Te la applichiamo su questa prenotazione.';
-    box.style.display='block';
-    var cta=document.getElementById('igpCtaPromo');
-    if(cta){cta.innerHTML=' &mdash; promo '+promo.replace(/[<>]/g,'')+' attiva';}
-  }
-
-  var d=new Date(),p=function(n){return String(n).padStart(2,'0')};
-  var oggi=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
-  var fd=document.getElementById('igpData'); fd.min=oggi; if(!fd.value) fd.value=oggi;
-
-  document.getElementById('igpForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var form=e.target,btn=document.getElementById('igpBtn'),err=document.getElementById('igpErr');
-    btn.disabled=true; btn.textContent='Invio...'; err.style.display='none';
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body:new URLSearchParams(new FormData(form)).toString()})
-      .then(function(r){ if(!r.ok) throw new Error(r.status);
-        document.getElementById('igpWrap').style.display='none';
-        document.getElementById('igpDone').style.display='block';
-      })
-      .catch(function(){ err.style.display='block'; btn.disabled=false; btn.textContent='Invia la prenotazione'; });
-  });
-})();
-</script>
 </section>
 <!-- ===================== FINE BLOCCO PRENOTAZIONE ===================== -->
 
